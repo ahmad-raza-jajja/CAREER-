@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Copilot - Your Future Starts Here</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #333;
+            --text-secondary: #666;
+            --bg-light: #f8faff;
+            --shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        [data-theme="dark"] {
+            --text-primary: #fff;
+            --text-secondary: #ccc;
+            --bg-light: #1a1a2e;
+            --glass-bg: rgba(0, 0, 0, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-light);
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 200, 255, 0.3) 0%, transparent 50%);
+            min-height: 100vh;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .header {
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .theme-toggle {
+            padding: 0.5rem;
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 50%;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            background: var(--primary-gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .feature-card:hover::before {
+            left: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(31, 38, 135, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .main-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .main-content.active {
+            display: block;
+        }
+
+        .section {
+            margin-bottom: 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: var(--text-primary);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: var(--glass-bg);
+            border: none;
+            border-radius: 15px;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 2rem;
+            border-radius: 20px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: var(--glass-bg);
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success-gradient);
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            background: var(--glass-bg);
+            border-radius: 15px;
+        }
+
+        .skill-level {
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .skill-beginner {
+            background: #fef3cd;
+            color: #856404;
+        }
+
+        .skill-intermediate {
+            background: #cff4fc;
+            color: #055160;
+        }
+
+        .skill-advanced {
+            background: #d1e7dd;
+            color: #0a3622;
+        }
+
+        .roadmap-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--primary-gradient);
+        }
+
+        .roadmap-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            border-radius: 15px;
+            margin-left: 2rem;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+        }
+
+        .chat-container {
+            height: 400px;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: var(--glass-bg);
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+
+        .message.user {
+            background: var(--primary-gradient);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            padding: 1.5rem;
+            text-align: center;
+            background: var(--glass-bg);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .floating-action {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-action:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .loading {
+            animation: pulse 1.5s infinite;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        .search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3rem;
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            background: var(--glass-bg);
+            color: var(--text-primary);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-rocket"></i> AI Career Copilot
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')">Home</a></li>
+                <li><a href="#" onclick="showSection('interview')">Mock Interview</a></li>
+                <li><a href="#" onclick="showSection('resume')">Resume Scanner</a></li>
+                <li><a href="#" onclick="showSection('skills')">Skill Analysis</a></li>
+                <li><a href="#" onclick="showSection('roadmap')">Roadmap</a></li>
+            </ul>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+            </button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Home Section -->
+        <section id="home" class="main-content active">
+            <div class="hero">
+                <h1>Launch Your Dream Career</h1>
+                <p>AI-powered career guidance, mock interviews, and personalized roadmaps to accelerate your professional growth</p>
+                <button class="cta-button" onclick="showSection('interview')">
+                    Start Your Journey <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Mock Interviews</h3>
+                    <p>Practice with AI-powered interview simulations tailored to your field and experience level</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Resume Analysis</h3>
+                    <p>Get instant feedback and optimization suggestions for your resume using advanced AI scanning</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Skill Gap Analysis</h3>
+                    <p>Identify missing skills and get recommendations for improving your professional competencies</p>
+                </div>
+
+                <div class="feature-card glass">
+                    <div class="feature-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Personalized Roadmap</h3>
+                    <p>Receive customized 30/60/90 day learning plans based on your career goals and current skills</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10K+</div>
+                    <p>Successful Interviews</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <p>Job Success Rate</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <p>Industries Covered</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <p>AI Assistance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Interview Section -->
+        <section id="interview" class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">Mock Interview Simulator</h2>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="Search interview topics...">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('behavioral', this)">Behavioral</button>
+                <button class="tab" onclick="switchTab('technical', this)">Technical</button>
+                <button class="tab" onclick="switchTab('situational', this)">Situational</button>
+            </div>
+
+            <div id="behavioral" class="tab-content active glass">
+                <div class="form-group">
+                    <label>Select Job Role:</label>
+                    <select class="form-control" id="jobRole">
+                        <option value="software-engineer">Software Engineer</option>
+                        <option value="data-scientist">Data Scientist</option>
+                        <option value="product-manager">Product Manager</option>
+                        <option value="marketing-manager">Marketing Manager</option>
+                        <option value="sales-executive">Sales Executive</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Experience Level:</label>
+                    <select class="form-control" id="experienceLevel">
+                        <option value="entry">Entry Level (0-2 years)</option>
+                        <option value="mid">Mid Level (3-5 years)</option>
+                        <option value="senior">Senior Level (6+ years)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="startInterview()">
+                    <i class="fas fa-play"></i> Start Interview
+                </button>
+
+                <div id="interviewArea" style="display: none;">
+                    <div class="chat-container" id="chatContainer">
+                        <div class="message bot">
+                            <strong>AI Interviewer:</strong> Hello! Welcome to your mock interview. Let's begin with our first question.
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-control" id="answerInput" placeholder="Type your answer here...">
+                        <button class="btn btn-primary" onclick="submitAnswer()" style="margin-top: 1rem;">
+                            Submit Answer
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="technical" class="tab-content glass">
+                <h3>Technical Interview Practice</h3>
+                <p>Practice coding problems and technical concepts</p>
+                <button class="btn btn-primary">Start Technical Round</button>
+            </div>
+
+            <div id="situational" class="tab-content glass">
+                <h3>Situational Interview Questions</h3>
+                <p>Practice scenario-based questions and problem-solving</p>
+                <button class="btn btn-primary">Begin Situational Questions</button>
+            </div>
+        </section>
+
+        <!-- Resume Scanner Section -->
+        <section id="resume" class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">AI Resume Scanner</h2>
+            </div>
+
+            <div class="glass" style="padding: 2rem;">
+                <div class="upload-area" onclick="document.getElementById('resumeFile').click()">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                    <h3>Upload Your Resume</h3>
+                    <p>Drag and drop your PDF resume here or click to browse</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display: none;" onchange="analyzeResume(this)">
+                </div>
+
+                <div id="resumeAnalysis" style="display: none; margin-top: 2rem;">
+                    <h3>Resume Analysis Results</h3>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="resumeScore" style="width: 0%;"></div>
+                    </div>
+                    <p>Overall Score: <span id="scoreText">0/100</span></p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number" id="strengthsCount">0</div>
+                            <p>Strengths Found</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="improvementsCount">0</div>
+                            <p>Areas to Improve</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="keywordsCount">0</div>
+                            <p>Keywords Matched</p>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number" id="atsScore">0%</div>
+                            <p>ATS Friendly</p>
+                        </div>
+                    </div>
+
+                    <div id="detailedFeedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Analysis Section -->
+        <section id="skills" class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">Skill Gap Analysis</h2>
+            </div>
+
+            <div class="glass" style="padding: 2rem;">
+                <div class="form-group">
+                    <label>Target Job Title:</label>
+                    <input type="text" class="form-control" id="targetJob" placeholder="e.g., Senior Software Engineer">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Skills (comma-separated):</label>
+                    <textarea class="form-control" id="currentSkills" rows="3" placeholder="e.g., JavaScript, Python, React, Node.js"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Industry:</label>
+                    <select class="form-control" id="industry">
+                        <option value="technology">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="education">Education</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="analyzeSkills()">
+                    <i class="fas fa-chart-bar"></i> Analyze Skills
+                </button>
+
+                <div id="skillsResults" style="display: none; margin-top: 2rem;">
+                    <h3>Skills Analysis Results</h3>
+                    <div id="skillsBreakdown"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">Personalized Learning Roadmap</h2>
+            </div>
+
+            <div class="glass" style="padding: 2rem;">
+                <div class="form-group">
+                    <label>Career Goal:</label>
+                    <input type="text" class="form-control" id="careerGoal" placeholder="e.g., Become a Full Stack Developer">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Level:</label>
+                    <select class="form-control" id="currentLevel">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Time Commitment (hours/week):</label>
+                    <select class="form-control" id="timeCommitment">
+                        <option value="5">5-10 hours</option>
+                        <option value="15">15-20 hours</option>
+                        <option value="25">25+ hours</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" onclick="generateRoadmap()">
+                    <i class="fas fa-route"></i> Generate Roadmap
+                </button>
+
+                <div id="roadmapResults" style="display: none; margin-top: 2rem;">
+                    <div class="tabs">
+                        <button class="tab active" onclick="switchRoadmapTab('30day', this)">30 Days</button>
+                        <button class="tab" onclick="switchRoadmapTab('60day', this)">60 Days</button>
+                        <button class="tab" onclick="switchRoadmapTab('90day', this)">90 Days</button>
+                    </div>
+
+                    <div id="30day" class="tab-content active">
+                        <div class="roadmap-timeline" id="roadmap30"></div>
+                    </div>
+
+                    <div id="60day" class="tab-content">
+                        <div class="roadmap-timeline" id="roadmap60"></div>
+                    </div>
+
+                    <div id="90day" class="tab-content">
+                        <div class="roadmap-timeline" id="roadmap90"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem; text-align: center;">
+                    <button class="btn btn-secondary" onclick="exportRoadmap()">
+                        <i class="fas fa-download"></i> Export as PDF
+                    </button>
+                    <button class="btn btn-secondary" onclick="shareRoadmap()">
+                        <i class="fas fa-share"></i> Share Roadmap
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="floating-action" onclick="showHelp()">
+        <i class="fas fa-question"></i>
+    </button>
+
+    <!-- Modal for Help -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('helpModal')">&times;</button>
+            <h3>How to Use AI Career Copilot</h3>
+            <div style="text-align: left;">
+                <h4><i class="fas fa-microphone"></i> Mock Interview:</h4>
+                <p>Practice interviews with AI-generated questions tailored to your role and experience.</p>
+                
+                <h4><i class="fas fa-file-alt"></i> Resume Scanner:</h4>
+                <p>Upload your resume to get instant analysis and improvement suggestions.</p>
+                
+                <h4><i class="fas fa-chart-line"></i> Skill Analysis:</h4>
+                <p>Enter your skills and target role to identify gaps and get recommendations.</p>
+                
+                <h4><i class="fas fa-route"></i> Learning Roadmap:</h4>
+                <p>Generate personalized 30/60/90 day plans to achieve your career goals.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Share Modal -->
+    <div class="modal" id="shareModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('shareModal')">&times;</button>
+            <h3>Share Your Progress</h3>
+            <div class="form-group">
+                <label>Shareable Link:</label>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" class="form-control" id="shareLink" readonly>
+                    <button class="btn btn-primary" onclick="copyLink()">Copy</button>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem;">
+                <button class="btn btn-secondary" onclick="shareOn('linkedin')">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </button>
+                <button class="btn btn-secondary" onclick="shareOn('twitter')">
+                    <i class="fab fa-twitter"></i> Twitter
+                </button>
+                <button class="btn btn-secondary" onclick="shareOn('facebook')">
+                    <i class="fab fa-facebook"></i> Facebook
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentTheme = 'light';
+        let interviewQuestions = [];
+        let currentQuestionIndex = 0;
+        let userProgress = {
+            interviews: 0,
+            resumesAnalyzed: 0,
+            skillsAnalyzed: 0,
+            roadmapsGenerated: 0
+        };
+
+        // Sample data
+        const mockInterviewQuestions = {
+            'behavioral': {
+                'software-engineer': {
+                    'entry': [
+                        "Tell me about yourself and why you're interested in software engineering.",
+                        "Describe a challenging project you worked on during your studies.",
+                        "How do you handle debugging when you're stuck on a problem?",
+                        "Tell me about a time you had to learn a new technology quickly.",
+                        "How do you prioritize tasks when working on multiple assignments?"
+                    ],
+                    'mid': [
+                        "Describe a time when you had to work with a difficult team member.",
+                        "Tell me about a project where you had to make technical decisions.",
+                        "How do you handle code reviews and feedback?",
+                        "Describe a situation where you had to mentor a junior developer.",
+                        "Tell me about a time you improved an existing system."
+                    ],
+                    'senior': [
+                        "How do you approach system design for scalable applications?",
+                        "Describe your experience leading a development team.",
+                        "Tell me about a time you had to make architectural decisions.",
+                        "How do you handle technical debt in large codebases?",
+                        "Describe your approach to cross-functional collaboration."
+                    ]
+                },
+                'data-scientist': {
+                    'entry': [
+                        "What attracted you to data science?",
+                        "Describe a data analysis project you've worked on.",
+                        "How do you handle missing data in datasets?",
+                        "Tell me about your experience with statistical modeling.",
+                        "How do you communicate complex findings to non-technical stakeholders?"
+                    ],
+                    'mid': [
+                        "Describe a machine learning project from start to finish.",
+                        "How do you evaluate model performance?",
+                        "Tell me about a time you had to work with messy, real-world data.",
+                        "How do you handle bias in machine learning models?",
+                        "Describe your experience with A/B testing."
+                    ],
+                    'senior': [
+                        "How do you design data science solutions for business problems?",
+                        "Describe your experience building ML systems in production.",
+                        "How do you manage a data science team?",
+                        "Tell me about implementing MLOps in your organization.",
+                        "How do you ensure data governance and compliance?"
+                    ]
+                }
+            }
+        };
+
+        // Theme toggle
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+            
+            const icon = document.querySelector('.theme-toggle i');
+            icon.className = currentTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.main-content').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update nav links
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+        }
+
+        // Tab switching
+        function switchTab(tabId, element) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            element.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        function switchRoadmapTab(tabId, element) {
+            // Remove active class from all roadmap tabs and contents
+            document.querySelectorAll('#roadmapResults .tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('#roadmapResults .tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab and corresponding content
+            element.classList.add('active');
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // Mock Interview Functions
+        function startInterview() {
+            const jobRole = document.getElementById('jobRole').value;
+            const experienceLevel = document.getElementById('experienceLevel').value;
+            
+            // Get questions based on selection
+            if (mockInterviewQuestions.behavioral[jobRole] && 
+                mockInterviewQuestions.behavioral[jobRole][experienceLevel]) {
+                interviewQuestions = [...mockInterviewQuestions.behavioral[jobRole][experienceLevel]];
+            } else {
+                interviewQuestions = [
+                    "Tell me about yourself.",
+                    "Why are you interested in this position?",
+                    "What are your greatest strengths?",
+                    "Describe a challenge you overcame.",
+                    "Where do you see yourself in 5 years?"
+                ];
+            }
+            
+            currentQuestionIndex = 0;
+            document.getElementById('interviewArea').style.display = 'block';
+            
+            // Clear chat and start with first question
+            const chatContainer = document.getElementById('chatContainer');
+            chatContainer.innerHTML = `
+                <div class="message bot">
+                    <strong>AI Interviewer:</strong> ${interviewQuestions[currentQuestionIndex]}
+                </div>
+            `;
+            
+            userProgress.interviews++;
+        }
+
+        function submitAnswer() {
+            const answerInput = document.getElementById('answerInput');
+            const answer = answerInput.value.trim();
+            
+            if (!answer) return;
+            
+            const chatContainer = document.getElementById('chatContainer');
+            
+            // Add user answer
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.innerHTML = `<strong>You:</strong> ${answer}`;
+            chatContainer.appendChild(userMessage);
+            
+            // Generate AI feedback
+            const feedback = generateInterviewFeedback(answer);
+            const feedbackMessage = document.createElement('div');
+            feedbackMessage.className = 'message bot';
+            feedbackMessage.innerHTML = `<strong>AI Feedback:</strong> ${feedback}`;
+            chatContainer.appendChild(feedbackMessage);
+            
+            // Move to next question or end interview
+            currentQuestionIndex++;
+            if (currentQuestionIndex < interviewQuestions.length) {
+                setTimeout(() => {
+                    const nextQuestion = document.createElement('div');
+                    nextQuestion.className = 'message bot';
+                    nextQuestion.innerHTML = `<strong>AI Interviewer:</strong> ${interviewQuestions[currentQuestionIndex]}`;
+                    chatContainer.appendChild(nextQuestion);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            } else {
+                setTimeout(() => {
+                    const endMessage = document.createElement('div');
+                    endMessage.className = 'message bot';
+                    endMessage.innerHTML = `<strong>AI Interviewer:</strong> Thank you for completing the interview! Your overall performance was excellent. You demonstrated strong communication skills and relevant experience.`;
+                    chatContainer.appendChild(endMessage);
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+            
+            answerInput.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function generateInterviewFeedback(answer) {
+            const feedbacks = [
+                "Great answer! You provided specific examples and showed good problem-solving skills.",
+                "Good response. Consider providing more concrete examples to strengthen your answer.",
+                "Excellent! Your answer demonstrates strong leadership and communication skills.",
+                "Nice work. You could enhance this by discussing the impact of your actions.",
+                "Well articulated! Your passion and knowledge really come through."
+            ];
+            
+            return feedbacks[Math.floor(Math.random() * feedbacks.length)];
+        }
+
+        // Resume Analysis Functions
+        function analyzeResume(input) {
+            const file = input.files[0];
+            if (!file) return;
+            
+            // Show loading animation
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.innerHTML = `
+                <i class="fas fa-spinner fa-spin loading" style="font-size: 3rem; color: #667eea; margin-bottom: 1rem;"></i>
+                <h3>Analyzing Resume...</h3>
+                <p>Please wait while we scan your resume</p>
+            `;
+            
+            // Simulate analysis delay
+            setTimeout(() => {
+                displayResumeResults();
+                userProgress.resumesAnalyzed++;
+            }, 3000);
+        }
+
+        function displayResumeResults() {
+            // Reset upload area
+            const uploadArea = document.querySelector('.upload-area');
+            uploadArea.innerHTML = `
+                <i class="fas fa-check-circle" style="font-size: 3rem; color: #28a745; margin-bottom: 1rem;"></i>
+                <h3>Resume Analyzed Successfully!</h3>
+                <p>Click to upload another resume</p>
+            `;
+            
+            // Show results
+            const resultsDiv = document.getElementById('resumeAnalysis');
+            resultsDiv.style.display = 'block';
+            
+            // Animate score
+            const score = Math.floor(Math.random() * 30) + 70; // 70-100
+            const progressFill = document.getElementById('resumeScore');
+            const scoreText = document.getElementById('scoreText');
+            
+            let currentScore = 0;
+            const interval = setInterval(() => {
+                currentScore += 2;
+                progressFill.style.width = currentScore + '%';
+                scoreText.textContent = currentScore + '/100';
+                
+                if (currentScore >= score) {
+                    clearInterval(interval);
+                }
+            }, 50);
+            
+            // Update stats
+            document.getElementById('strengthsCount').textContent = Math.floor(Math.random() * 5) + 8;
+            document.getElementById('improvementsCount').textContent = Math.floor(Math.random() * 3) + 2;
+            document.getElementById('keywordsCount').textContent = Math.floor(Math.random() * 10) + 15;
+            document.getElementById('atsScore').textContent = Math.floor(Math.random() * 20) + 80 + '%';
+            
+            // Generate detailed feedback
+            const detailedFeedback = document.getElementById('detailedFeedback');
+            detailedFeedback.innerHTML = `
+                <h4 style="color: #28a745; margin-top: 2rem;">✅ Strengths:</h4>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Strong technical skills section</li>
+                    <li>Clear work experience descriptions</li>
+                    <li>Good use of action verbs</li>
+                    <li>Quantified achievements</li>
+                </ul>
+                
+                <h4 style="color: #dc3545; margin-top: 2rem;">⚠️ Areas for Improvement:</h4>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Add more industry-specific keywords</li>
+                    <li>Include a professional summary</li>
+                    <li>Consider adding relevant certifications</li>
+                </ul>
+                
+                <h4 style="color: #007bff; margin-top: 2rem;">💡 Recommendations:</h4>
+                <ul style="margin: 1rem 0; padding-left: 2rem;">
+                    <li>Tailor resume for specific job applications</li>
+                    <li>Use metrics to show impact (e.g., "Increased efficiency by 25%")</li>
+                    <li>Keep resume to 1-2 pages maximum</li>
+                    <li>Use a clean, ATS-friendly format</li>
+                </ul>
+            `;
+        }
+
+        // Skills Analysis Functions
+        function analyzeSkills() {
+            const targetJob = document.getElementById('targetJob').value;
+            const currentSkills = document.getElementById('currentSkills').value;
+            const industry = document.getElementById('industry').value;
+            
+            if (!targetJob || !currentSkills) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            const skillsArray = currentSkills.split(',').map(skill => skill.trim());
+            const requiredSkills = getRequiredSkills(targetJob, industry);
+            
+            const skillsResults = document.getElementById('skillsResults');
+            skillsResults.style.display = 'block';
+            
+            const breakdown = document.getElementById('skillsBreakdown');
+            breakdown.innerHTML = generateSkillsBreakdown(skillsArray, requiredSkills);
+            
+            userProgress.skillsAnalyzed++;
+        }
+
+        function getRequiredSkills(job, industry) {
+            // Mock required skills based on job and industry
+            const skillsDatabase = {
+                'technology': {
+                    'software engineer': ['JavaScript', 'Python', 'React', 'Node.js', 'SQL', 'Git', 'AWS', 'Docker'],
+                    'data scientist': ['Python', 'R', 'SQL', 'Machine Learning', 'Statistics', 'Pandas', 'Scikit-learn', 'Tableau'],
+                    'product manager': ['Product Strategy', 'Analytics', 'User Research', 'Agile', 'SQL', 'Wireframing', 'A/B Testing']
+                }
+            };
+            
+            const jobLower = job.toLowerCase();
+            const industrySkills = skillsDatabase[industry];
+            
+            if (industrySkills) {
+                for (const role in industrySkills) {
+                    if (jobLower.includes(role)) {
+                        return industrySkills[role];
+                    }
+                }
+            }
+            
+            // Default skills
+            return ['Communication', 'Problem Solving', 'Teamwork', 'Leadership', 'Time Management'];
+        }
+
+        function generateSkillsBreakdown(userSkills, requiredSkills) {
+            const userSkillsLower = userSkills.map(skill => skill.toLowerCase());
+            const requiredSkillsLower = requiredSkills.map(skill => skill.toLowerCase());
+            
+            const matchedSkills = requiredSkills.filter(skill => 
+                userSkillsLower.includes(skill.toLowerCase())
+            );
+            
+            const missingSkills = requiredSkills.filter(skill => 
+                !userSkillsLower.includes(skill.toLowerCase())
+            );
+            
+            const additionalSkills = userSkills.filter(skill => 
+                !requiredSkillsLower.includes(skill.toLowerCase())
+            );
+            
+            let html = '<div style="margin-bottom: 2rem;">';
+            html += `<h4>📊 Skills Match: ${matchedSkills.length}/${requiredSkills.length} (${Math.round((matchedSkills.length/requiredSkills.length)*100)}%)</h4>`;
+            html += '</div>';
+            
+            // Matched Skills
+            if (matchedSkills.length > 0) {
+                html += '<h4 style="color: #28a745;">✅ Skills You Have:</h4>';
+                matchedSkills.forEach(skill => {
+                    html += `<div class="skill-item">
+                        <span>${skill}</span>
+                        <span class="skill-level skill-advanced">Matched</span>
+                    </div>`;
+                });
+            }
+            
+            // Missing Skills
+            if (missingSkills.length > 0) {
+                html += '<h4 style="color: #dc3545; margin-top: 2rem;">❌ Skills to Develop:</h4>';
+                missingSkills.forEach(skill => {
+                    const priority = Math.random() > 0.5 ? 'High Priority' : 'Medium Priority';
+                    const priorityClass = priority === 'High Priority' ? 'skill-beginner' : 'skill-intermediate';
+                    html += `<div class="skill-item">
+                        <span>${skill}</span>
+                        <span class="skill-level ${priorityClass}">${priority}</span>
+                    </div>`;
+                });
+            }
+            
+            // Additional Skills
+            if (additionalSkills.length > 0) {
+                html += '<h4 style="color: #007bff; margin-top: 2rem;">💡 Additional Skills:</h4>';
+                additionalSkills.forEach(skill => {
+                    html += `<div class="skill-item">
+                        <span>${skill}</span>
+                        <span class="skill-level skill-advanced">Bonus</span>
+                    </div>`;
+                });
+            }
+            
+            return html;
+        }
+
+        // Roadmap Generation Functions
+        function generateRoadmap() {
+            const careerGoal = document.getElementById('careerGoal').value;
+            const currentLevel = document.getElementById('currentLevel').value;
+            const timeCommitment = document.getElementById('timeCommitment').value;
+            
+            if (!careerGoal) {
+                alert('Please enter your career goal.');
+                return;
+            }
+            
+            const roadmapResults = document.getElementById('roadmapResults');
+            roadmapResults.style.display = 'block';
+            
+            // Generate roadmap for each phase
+            generateRoadmapPhase('roadmap30', get30DayPlan(careerGoal, currentLevel));
+            generateRoadmapPhase('roadmap60', get60DayPlan(careerGoal, currentLevel));
+            generateRoadmapPhase('roadmap90', get90DayPlan(careerGoal, currentLevel));
+            
+            userProgress.roadmapsGenerated++;
+        }
+
+        function generateRoadmapPhase(containerId, plan) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            plan.forEach((item, index) => {
+                const roadmapItem = document.createElement('div');
+                roadmapItem.className = 'roadmap-item';
+                roadmapItem.style.animationDelay = `${index * 0.1}s`;
+                roadmapItem.innerHTML = `
+                    <h4>${item.title}</h4>
+                    <p><strong>Duration:</strong> ${item.duration}</p>
+                    <p>${item.description}</p>
+                    <div style="margin-top: 1rem;">
+                        <strong>Key Activities:</strong>
+                        <ul style="margin-top: 0.5rem;">
+                            ${item.activities.map(activity => `<li>${activity}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                container.appendChild(roadmapItem);
+            });
+        }
+
+        function get30DayPlan(goal, level) {
+            return [
+                {
+                    title: "Foundation Building",
+                    duration: "Week 1-2",
+                    description: "Establish core fundamentals and learning routine",
+                    activities: [
+                        "Set up development environment",
+                        "Complete beginner tutorials",
+                        "Join relevant online communities",
+                        "Create learning schedule"
+                    ]
+                },
+                {
+                    title: "Skill Development",
+                    duration: "Week 3-4",
+                    description: "Focus on key technical skills",
+                    activities: [
+                        "Practice coding daily",
+                        "Build first portfolio project",
+                        "Read industry documentation",
+                        "Watch educational videos"
+                    ]
+                }
+            ];
+        }
+
+        function get60DayPlan(goal, level) {
+            return [
+                {
+                    title: "Intermediate Projects",
+                    duration: "Week 5-6",
+                    description: "Apply skills to real-world scenarios",
+                    activities: [
+                        "Build 2-3 substantial projects",
+                        "Contribute to open source",
+                        "Network with professionals",
+                        "Start building online presence"
+                    ]
+                },
+                {
+                    title: "Portfolio Enhancement",
+                    duration: "Week 7-8",
+                    description: "Polish and showcase your work",
+                    activities: [
+                        "Create professional portfolio website",
+                        "Write technical blog posts",
+                        "Optimize LinkedIn profile",
+                        "Gather project testimonials"
+                    ]
+                }
+            ];
+        }
+
+        function get90DayPlan(goal, level) {
+            return [
+                {
+                    title: "Job Preparation",
+                    duration: "Week 9-10",
+                    description: "Prepare for job applications",
+                    activities: [
+                        "Practice technical interviews",
+                        "Prepare elevator pitch",
+                        "Research target companies",
+                        "Update resume with new projects"
+                    ]
+                },
+                {
+                    title: "Job Search & Applications",
+                    duration: "Week 11-12",
+                    description: "Actively pursue opportunities",
+                    activities: [
+                        "Apply to targeted positions",
+                        "Attend networking events",
+                        "Schedule informational interviews",
+                        "Negotiate job offers"
+                    ]
+                }
+            ];
+        }
+
+        // Export and Share Functions
+        function exportRoadmap() {
+            alert('PDF export feature would be implemented with a PDF library like jsPDF');
+        }
+
+        function shareRoadmap() {
+            const shareLink = `https://aicareercopilot.com/roadmap/${Math.random().toString(36).substr(2, 9)}`;
+            document.getElementById('shareLink').value = shareLink;
+            document.getElementById('shareModal').classList.add('active');
+        }
+
+        function copyLink() {
+            const shareLink = document.getElementById('shareLink');
+            shareLink.select();
+            document.execCommand('copy');
+            alert('Link copied to clipboard!');
+        }
+
+        function shareOn(platform) {
+            const link = document.getElementById('shareLink').value;
+            const text = "Check out my personalized career roadmap from AI Career Copilot!";
+            
+            let url;
+            switch(platform) {
+                case 'linkedin':
+                    url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(link)}`;
+                    break;
+                case 'twitter':
+                    url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(link)}`;
+                    break;
+                case 'facebook':
+                    url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(link)}`;
+                    break;
+            }
+            
+            window.open(url, '_blank', 'width=600,height=400');
+        }
+
+        // Modal Functions
+        function showHelp() {
+            document.getElementById('helpModal').classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInputs = document.querySelectorAll('.search-input');
+            searchInputs.forEach(input => {
+                input.addEventListener('input', function() {
+                    // Implement search logic here
+                    console.log('Searching for:', this.value);
+                });
+            });
+            
+            // Setup drag and drop for resume upload
+            const uploadArea = document.querySelector('.upload-area');
+            
+            uploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', function() {
+                this.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    document.getElementById('resumeFile').files = files;
+                    analyzeResume({ files: files });
+                }
+            });
+        });
+
+        // Add Enter key support for interview answers
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && document.activeElement.id === 'answerInput') {
+                submitAnswer();
+            }
+        });
+
+        // Initialize app
+        window.addEventListener('load', function() {
+            // Add some initial animations
+            document.querySelectorAll('.feature-card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+    </script>
+</body>
+</html>
